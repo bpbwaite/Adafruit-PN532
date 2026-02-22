@@ -1436,7 +1436,7 @@ uint8_t Adafruit_PN532::ntag2xx_WritePage(uint8_t page, uint8_t *data) {
     @returns 1 if everything executed properly, 0 for an error
 */
 /**************************************************************************/
-uint8_t Adafruit_PN532::ntag2xx_WriteNDEFURI(uint8_t uriIdentifier, char *url,
+uint8_t Adafruit_PN532::ntag2xx_WriteNDEFURI(uint8_t uriIdentifier, const char *url,
                                              uint8_t dataLen) {
   uint8_t pageBuffer[4] = {0, 0, 0, 0};
 
@@ -1484,7 +1484,7 @@ uint8_t Adafruit_PN532::ntag2xx_WriteNDEFURI(uint8_t uriIdentifier, char *url,
 
   // Write URI (starting at page 7)
   uint8_t currentPage = 7;
-  char *urlcopy = url;
+  char *urlcopy = (char*) url;
   while (len) {
     if (len < 4) {
       memset(pageBuffer, 0, 4);
